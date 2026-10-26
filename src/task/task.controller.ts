@@ -17,10 +17,14 @@ import { UpdateTaskDto } from './dto/update-task.dto';
 import { AssignMemberDto } from './dto/assign-member.dto';
 import { AssignProjectDto } from './dto/assign-project.dto';
 import { ChangeStatusDto } from './dto/change-status.dto';
+import { RolesGuard } from 'src/auth/guards/roles.guard';
+import { Roles } from 'src/auth/decorators/roles.decorator';
+import { UserRole } from 'src/auth/user.entity';
 
 @Controller('task')
 @ApiBearerAuth('access-token')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles(UserRole.ADMIN)
 export class TaskController {
   constructor(private taskService: TaskService) {}
 

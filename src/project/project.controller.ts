@@ -17,10 +17,14 @@ import { AssignDto } from './dto/assign.dto';
 import { ProjectStatus } from './project.entity';
 import { ApiBearerAuth } from '@nestjs/swagger';
 import { UpdateProjectDto } from './dto/update-project.dto';
+import { RolesGuard } from 'src/auth/guards/roles.guard';
+import { Roles } from 'src/auth/decorators/roles.decorator';
+import { UserRole } from 'src/auth/user.entity';
 
 @Controller('project')
 @ApiBearerAuth('access-token')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles(UserRole.ADMIN)
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
 
