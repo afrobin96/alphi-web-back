@@ -72,6 +72,7 @@ export class AuthController {
   @Get('profile')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.SUPERADMIN, UserRole.ADMIN, UserRole.LEARNER)
+  @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Ver perfil del usuario autenticado' })
   getProfile(@Request() req) {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
